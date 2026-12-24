@@ -1,0 +1,107 @@
+file	rows	columns	row_description	source_ids
+F01/gap_bulk.dat	301	3	无限长链一个 S 的 SBMFT 解	S006
+F02/correlation.dat	129	6	S=1 自旋关联的一个距离	S021
+F02/structure.dat	129	5	S=1 的一个动量静态值	S022,S021
+F03/string.dat	128	4	S=1 的一个端点间距，θ=π	S021
+F03/string_blocks.dat	512	131	一个 MC 块的原始串关联统计量，θ=π，S=1	S231,S232,S233,S234,S235,S236,S237,S238
+F04/BRVB_grid.dat	3001	130	S=1 的 BRVB 一个频率点，不含归一化色标	S020,S016
+F04/BRVB_matrices.dat	129	4226	One momentum with archived source, cutoff and both real symmetric matrices	S018
+F04/BRVB_poles.dat	1413	8	S=1 玻色子 GRPA 保留的一个本征模，L=256	S016
+F04/BRVB_sectors.dat	129	15	S=1 的一组动量及截断统计量	S010,S017,S018
+F04/LOESS.dat	1105	2	图 4(d) 筛选后局部线性回归的一点	S223
+F04/SBMFT_grid.dat	3001	130	S=1 的 SBMFT 一个频率点，不含归一化色标	S020,S019
+F04/SBMFT_poles.dat	33024	7	S=1 周期链一对有序自旋子 (q,k)，未合并简并能量	S019
+F04/Z_curve.dat	1500	2	图 4(d) 已平滑的一个曲线点	S198
+F04/bootstrap.dat	7	18	S=1 整链重采样的一组动量诊断	S199
+F04/bright_weights.dat	129	13	S=1 一个物理动量处的未平滑谱重	S221
+F04/dispersion.dat	128	6	S=1 各动量正能最亮离散极点	S197
+F04/pi_bootstrap.dat	513	7	S=1 在 q=π 的一组重采样结果	S229,S230,S010
+F04/pi_resampling.dat	512	129	整链 bootstrap 的一次抽样	S230
+F04/screening.dat	129	10	图 4(d) 平滑前每个动量的筛选情况	S222
+F04/spline.dat	6	6	图 4(d) 连续曲线的一个分段多项式	S223,S198
+F04/thresholds.dat	129	6	S=1 的一个动量及自由多 magnon 包络	S196
+F05/correlation.dat	129	5	S=2 的一个实空间格点间距	S034
+F05/string.dat	128	3	S=2 的一个端点间距，θ=π/2	S035
+F05/string_blocks.dat	512	131	一个 MC 块的原始串关联统计量，θ=π/2，S=2	S239,S240,S241,S242,S243,S244,S245,S246
+F05/structure.dat	129	4	S=2 的一个静态动量值	S034
+F06/BRVB_grid.dat	5001	130	S=2 的 BRVB 一个频率点，不含归一化色标	S033,S029
+F06/BRVB_matrices.dat	129	4226	One momentum with archived source, cutoff and both real symmetric matrices	S031
+F06/BRVB_poles.dat	204	8	S=2 玻色子 GRPA 保留的一个本征模，L=256	S029
+F06/BRVB_sectors.dat	129	15	S=2 的一组动量及截断统计量	S010,S030,S031
+F06/LSWT.dat	1025	2	S=2 解析参照色散的一个取样点	S200
+F06/SBMFT_grid.dat	5001	130	S=2 的 SBMFT 一个频率点，不含归一化色标	S033,S032
+F06/SBMFT_poles.dat	33024	7	S=2 周期链一对有序自旋子 (q,k)，未合并简并能量	S032
+F06/branch.dat	128	17	S=2 选定 B5 截断下的原始正能主支与二粒子下沿	S227
+F07/correlation.dat	129	5	S=1/2 的一个实空间格点间距	S015
+F07/structure.dat	129	4	S=1/2 的一个静态动量值	S015
+F08/BRVB_grid.dat	1801	130	S=1/2 的 BRVB 一个频率点，不含归一化色标	S014,S009
+F08/BRVB_matrices.dat	129	4226	One momentum with archived source, cutoff and both real symmetric matrices	S012
+F08/BRVB_poles.dat	7449	8	S=1/2 玻色子 GRPA 保留的一个本征模，L=256	S009
+F08/BRVB_sectors.dat	129	15	S=1/2 的一组动量及截断统计量	S010,S011,S012
+F08/FGRPA_chains.dat	128	6	一条独立费米子 UFS 采样链	S224
+F08/FGRPA_checks.dat	128	21	费米子 GRPA 独立动量的诊断	S203
+F08/FGRPA_grid.dat	1751	130	图 8(c) 自算费米子 GRPA 一个频率点	S204
+F08/FGRPA_poles.dat	4160	7	自算费米子 UFS GRPA 的一个粒子空穴本征模	S202
+F08/SBMFT_grid.dat	1801	130	S=1/2 的 SBMFT 一个频率点，不含归一化色标	S014,S013
+F08/SBMFT_poles.dat	33024	7	S=1/2 周期链一对有序自旋子 (q,k)，未合并简并能量	S013
+F08/edges.dat	1025	3	S=1/2 双自旋子连续谱运动学边界	S201
+F09/BRVB_curves.dat	21994	5	一个动量 n 和一个频率点	S207
+F09/BRVB_poles.dat	3381	7	S=1/2 周期链 L=30 给定 n 和 R 的一个本征模	S206
+F09/matrix_11.dat	184	368	Source followed by 183 basis states for L=30 n=11. Row i of O then row i of centered symmetric H/J	B015
+F09/matrix_13.dat	184	368	Source followed by 183 basis states for L=30 n=13. Row i of O then row i of centered symmetric H/J	B017
+F09/matrix_15.dat	184	368	Source followed by 183 basis states for L=30 n=15. Row i of O then row i of centered symmetric H/J	B019
+F09/matrix_3.dat	184	368	Source followed by 183 basis states for L=30 n=3. Row i of O then row i of centered symmetric H/J	B007
+F09/matrix_5.dat	184	368	Source followed by 183 basis states for L=30 n=5. Row i of O then row i of centered symmetric H/J	B009
+F09/matrix_7.dat	184	368	Source followed by 183 basis states for L=30 n=7. Row i of O then row i of centered symmetric H/J	B011
+F09/matrix_9.dat	184	368	Source followed by 183 basis states for L=30 n=9. Row i of O then row i of centered symmetric H/J	B013
+F10/correlation.dat	129	5	S=3/2 的一个实空间格点间距	S028
+F10/structure.dat	129	4	S=3/2 的一个静态动量值	S028
+F11/BRVB_grid.dat	3601	130	S=3/2 的 BRVB 一个频率点，不含归一化色标	S027,S023
+F11/BRVB_matrices.dat	129	4226	One momentum with archived source, cutoff and both real symmetric matrices	S025
+F11/BRVB_poles.dat	308	8	S=3/2 玻色子 GRPA 保留的一个本征模，L=256	S023
+F11/BRVB_sectors.dat	129	15	S=3/2 的一组动量及截断统计量	S010,S024,S025
+F11/LSWT.dat	1025	2	S=1.5 解析参照色散的一个取样点	S200
+F11/SBMFT_grid.dat	3601	130	S=3/2 的 SBMFT 一个频率点，不含归一化色标	S027,S026
+F11/SBMFT_poles.dat	33024	7	S=3/2 周期链一对有序自旋子 (q,k)，未合并简并能量	S026
+F12/correlation.dat	12	2	沿 x 正向的一个距离，仅 BRVB 数据	S211
+F12/static_full.dat	576	5	一个二维格矢和同整数编号的动量点，实空间和动量空间各有 576 项	S210
+F12/structure.dat	37	5	Γ–X–M–D–Γ 路径上的一个离散点	S212
+F13/BRVB_grid.dat	3001	38	图 13(a) 的一个频率点	S213
+F13/BRVB_path.dat	37	4	图 13(a) 的一个动量列	S213
+F13/BRVB_poles.dat	42566	10	24×24 全布里渊区的一个玻色子 GRPA 模	S209
+F13/BRVB_sectors.dat	576	14	24×24 方格同一动量的投影、静态和截断量	S225
+F13/SBMFT_continuum.dat	3001	577	平均场一个频率的两粒子连续部分	S214
+F13/SBMFT_grid.dat	3001	577	平均场一个频率的总非弹性谱	S214
+F13/SBMFT_path.dat	576	7	图 13(b) 热力学极限一个动量单元的中点	S214,S215
+F14/BRVB_peak.dat	25	11	Γ–X–M 的一个动量点，对 D4 等价动量先平均谱再求峰	S217
+F14/overlap_errors.dat	13248	6	Γ–X–M 及其 D4 对称像的一个重叠本征方向	S226
+F15/BRVB_XD.dat	5601	3	一个频率处的两条纵向谱曲线	S220
+benchmarks/inf_1.dat	129	3	Infinite MPS, 2S=1, chi=256. String angle pi/S for integer S, undefined entries NaN	B001
+benchmarks/inf_2.dat	129	3	Infinite MPS, 2S=2, chi=256. String angle pi/S for integer S, undefined entries NaN	B002
+benchmarks/inf_3.dat	129	3	Infinite MPS, 2S=3, chi=256. String angle pi/S for integer S, undefined entries NaN	B003
+benchmarks/inf_4.dat	513	3	Infinite MPS, 2S=4, chi=256. String angle pi/S for integer S, undefined entries NaN	B004
+benchmarks/lanczos_11.dat	289	2	L=30, n=11. Row 1 is Szz and total E0/J. Remaining rows are tridiagonal coefficients shifted by E0/J	B014
+benchmarks/lanczos_13.dat	289	2	L=30, n=13. Row 1 is Szz and total E0/J. Remaining rows are tridiagonal coefficients shifted by E0/J	B016
+benchmarks/lanczos_15.dat	289	2	L=30, n=15. Row 1 is Szz and total E0/J. Remaining rows are tridiagonal coefficients shifted by E0/J	B018
+benchmarks/lanczos_3.dat	289	2	L=30, n=3. Row 1 is Szz and total E0/J. Remaining rows are tridiagonal coefficients shifted by E0/J	B006
+benchmarks/lanczos_5.dat	289	2	L=30, n=5. Row 1 is Szz and total E0/J. Remaining rows are tridiagonal coefficients shifted by E0/J	B008
+benchmarks/lanczos_7.dat	289	2	L=30, n=7. Row 1 is Szz and total E0/J. Remaining rows are tridiagonal coefficients shifted by E0/J	B010
+benchmarks/lanczos_9.dat	289	2	L=30, n=9. Row 1 is Szz and total E0/J. Remaining rows are tridiagonal coefficients shifted by E0/J	B012
+benchmarks/qmc_corr.dat	12	3	Projector QMC, 24 by 24, mean and SE	S211
+benchmarks/qmc_static.dat	37	5	Projector QMC, 24 by 24, mean and SE	S212
+benchmarks/ring.dat	129	6	L=256, S=1/2, periodic Hamiltonian, finite MPS, chi=448	B005
+inputs/L30_pair.dat	15	2	图 9 母态一个有向间距（含同子格项）	S205
+inputs/S12_h.dat	64	2	周期链 S=1/2，L=256 的一个独立奇数键长	S001
+inputs/S1_h.dat	64	2	周期链 S=1，L=256 的一个独立奇数键长	S002
+inputs/S2_h.dat	64	2	周期链 S=2，L=256 的一个独立奇数键长	S004
+inputs/S32_h.dat	64	2	周期链 S=3/2，L=256 的一个独立奇数键长	S003
+inputs/square_h.dat	42	4	24×24 方格的一个 D4 等价类，S=1/2	S005
+table/S12_blocks.dat	768	5	一个独立采样链的一个连续测量块	S036,S037,S038,S039,S040,S041,S042,S043
+table/S1_blocks.dat	1536	5	一个独立采样链的一个连续测量块	S044,S045,S046,S047,S048,S049,S050,S051,S052,S053,S054,S055
+table/S2_blocks.dat	19456	5	一个独立采样链的一个连续测量块	S068,S069,S070,S071,S072,S073,S074,S075,S076,S077,S078,S079,S080,S081,S082,S083,S084,S085,S086,S087,S088,S089,S090,S091,S092,S093,S094,S095,S096,S097,S098,S099,S100,S101,S102,S103,S104,S105,S106,S107,S108,S109,S110,S111,S112,S113,S114,S115,S116,S117,S118,S119,S120,S121,S122,S123,S124,S125,S126,S127,S128,S129,S130,S131
+table/S32_blocks.dat	3840	5	一个独立采样链的一个连续测量块	S056,S057,S058,S059,S060,S061,S062,S063,S064,S065,S066,S067
+table/crossing.dat	6	8	一个自旋和组分动量限制下的首次稳定交点	S228
+table/ground.dat	5	13	本稿表 I、正文中与投影母态相关的独立测量，行按模型排列	S008
+table/mf_saddles.dat	8	7	一种自旋和一种尺寸的 Schwinger 玻色子平均场解	S007
+table/square_MF.dat	1	7	S=1/2 正方晶格体极限的鞍点	S216
+table/square_blocks.dat	11264	5	一个独立采样链的一个连续测量块	S132,S133,S134,S135,S136,S137,S138,S139,S140,S141,S142,S143,S144,S145,S146,S147,S148,S149,S150,S151,S152,S153,S154,S155,S156,S157,S158,S159,S160,S161,S162,S163,S164,S165,S166,S167,S168,S169,S170,S171,S172,S173,S174,S175,S176,S177,S178,S179,S180,S181,S182,S183,S184,S185,S186,S187,S188,S189,S190,S191,S192,S193,S194,S195

@@ -1,0 +1,17 @@
+/bin/
+/results/
+/build/
+*.mod
+*.smod
+*.o
+*.so
+*.dylib
+*.pkl
+*.log
+*.tmp
+*.zip
+*.bin
+__pycache__/
+.venv/
+.DS_Store
+.env

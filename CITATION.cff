@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the paper and record the commit you used."
+title: "Bosonic RVB spin dynamics: Fortran programs and numerical tables"
+type: software
+authors:
+  - family-names: Huang
+    given-names: Ke-Wei
+  - family-names: Li
+    given-names: Tao
+repository-code: "https://github.com/Kwhuang1998/brvb-spin-dynamics"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A Bosonic RVB theory of the spin dynamics of quantum antiferromagnets and its applications"
+  authors:
+    - family-names: Huang
+      given-names: Ke-Wei
+    - family-names: Li
+      given-names: Tao
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2612.37632
+  url: "https://arxiv.org/abs/2612.37632"
