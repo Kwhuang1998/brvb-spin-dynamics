@@ -105,3 +105,4 @@ table/ground.dat	5	13	本稿表 I、正文中与投影母态相关的独立测�
 table/mf_saddles.dat	8	7	一种自旋和一种尺寸的 Schwinger 玻色子平均场解	S007
 table/square_MF.dat	1	7	S=1/2 正方晶格体极限的鞍点	S216
 table/square_blocks.dat	11264	5	一个独立采样链的一个连续测量块	S132,S133,S134,S135,S136,S137,S138,S139,S140,S141,S142,S143,S144,S145,S146,S147,S148,S149,S150,S151,S152,S153,S154,S155,S156,S157,S158,S159,S160,S161,S162,S163,S164,S165,S166,S167,S168,S169,S170,S171,S172,S173,S174,S175,S176,S177,S178,S179,S180,S181,S182,S183,S184,S185,S186,S187,S188,S189,S190,S191,S192,S193,S194,S195
+inputs/L30_initial.dat	15	2	Initial signed pair coefficients, 30-site SR	G001

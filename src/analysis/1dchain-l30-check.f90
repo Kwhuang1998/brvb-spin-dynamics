@@ -8,7 +8,7 @@ program check30
    mode = 'L30_exact_sum'
    if (command_argument_count() == 1) then
       call get_command_argument(1, mode)
-      if (mode /= 'F09_matrix_poles') error stop 'check30 [F09_matrix_poles]'
+      if (mode /= 'F09_matrix_poles') error stop '1dchain-l30-check [F09_matrix_poles]'
    end if
    open (newunit=u, file=table_path(trim(mode), .true.), status='old', action='read')
    read (u, *)

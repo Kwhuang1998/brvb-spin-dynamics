@@ -28,7 +28,8 @@ contains
       iu = (0._dp, 1._dp)
       do r = 1, 15
          read (u, *) i, f(r)
-         if (i /= r) error stop 'L30 amplitudes'
+         if (i /= r .or. .not. ieee_is_finite(f(r))) error stop 'L30 amplitudes'
+         if (r == 1 .and. f(r) /= 1._dp) error stop 'L30 requires f(1) = 1'
       end do
       close (u)
       do i = 0, 29

@@ -11,7 +11,7 @@ program square_mf
    integer j, i, f, h, n, full
    full = opt(1, 0)
    n = 3072
-   if (full /= 0 .and. full /= 1) error stop 'square_mf 0 (cached) or 1 (full)'
+   if (full /= 0 .and. full /= 1) error stop '2dsquare-mf 0 (cached) or 1 (full)'
    call integral(n/2, s1, s2)
    call integral(n, im, rbar)
    inv = 2*im - s1

@@ -20,7 +20,7 @@ program square_mc
    nc = opt(4, 8)
    nw = opt(5, 256)
    seed = opt(6, 100022)
-   if(min(ix,iy)<0.or.max(ix,iy)>23.or.ns<1.or.nc<2.or.nw<0)error stop 'square_mc nx ny samples_per_chain chains warmup seed'
+   if(min(ix,iy)<0.or.max(ix,iy)>23.or.ns<1.or.nc<2.or.nw<0)error stop '2dsquare-grpa nx ny samples_per_chain chains warmup seed'
    call build_lattice(g, 24, 24, 2)
    call open_data(f, 'inputs/square_h')
    allocate (amp(g%nclass))
@@ -29,6 +29,7 @@ program square_mc
       if (idx /= i .or. dx /= g%cx(i) .or. dy /= g%cy(i)) error stop 'h order'
    end do
    close (f)
+   call require(amp(1)==1.and.all(amp>0).and.all(ieee_is_finite(amp)),'invalid square amplitudes')
    call build_triplet_basis(g, ix, iy, b)
    call work%init(g, b)
    d = b%d

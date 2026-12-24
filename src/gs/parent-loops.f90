@@ -1,127 +1,127 @@
-! Optional independent frozen-parent measurement (the states used in GRPA).
-! Two moment estimators: loop double insertion for S=1/2 chain,
-! incoming bond-cover coefficients on the other four parent states.
-program parent_run
+! Labelled spin-half legs and two AB coverings shared by the projected
+! parent measurement and 256-site radial optimization. One geometry per run.
+module parent_loops
    use common
    use lg_rng
    use iso_fortran_env, only: int64
    implicit none
    type(rng_state) rng
-   integer i, j, it, k, model, nx, ny, n, m, legs, nblock, bs, warm, seed, f, g, nb, ax, ay, bx, by, dy, dx
-integer, allocatable :: a(:), b(:), ib(:), ia(:), p(:), q(:), ip(:), iq(:), sa(:), sb(:), ja(:), jb(:), lab(:), lb(:), pos(:), pb(:)
+   integer nx, ny, n, m, legs, nb
+   integer, allocatable :: shell(:, :), a(:), b(:), ib(:), ia(:), p(:), q(:), ip(:), iq(:), sa(:), sb(:)
+   integer, allocatable :: ja(:), jb(:), lab(:), lb(:), pos(:), pb(:)
    real(dp), allocatable :: h(:, :), cdf(:, :, :)
-   real(dp) rv(0:128, 0:128), offset, se, s2, en, second, u, v, ee, hh, z
-   real(dp), parameter :: ref(5) = [-.44_dp, -1.4_dp, -2.83_dp, -4.76_dp, -.67_dp]
+   real(dp) offset
    character(10) name
-   model = opt(1, 2)
-   nblock = opt(2, 8)
-   bs = opt(3, 512)
-   warm = opt(4, 128)
-   seed = opt(5, 5231)
-  if (model < 1 .or. model > 5 .or. nblock < 1 .or. bs < 1 .or. warm < 0) error stop 'parent model nblocks block_length warmup seed'
-   if (model == 5) then
-      nx = 24
-      ny = 24
-      legs = 1
-      name = 'square'
-   else
-      nx = 256
-      ny = 1
-      legs = model
-      name = tag(model)
-   end if
-   call rng_seed(rng, int(seed, int64), 0)
-   n = nx*ny
-   m = n*legs/2
-   offset = ref(model)*n
-   allocate (a(m), b(m), ib(0:n*legs - 1), ia(0:n*legs - 1), p(m), q(m), ip(m), iq(m), sa(m), sb(m), lab(m), lb(m), pos(m), pb(m))
-   allocate (h(m, m), cdf(0:m, -1:1, m), ja(4*legs*m), jb(4*legs*m))
-   call open_data(f, 'inputs/'//trim(name)//'_h')
-   rv = 0
-   if (model == 5) then
-      do i = 1, 42
-         read (f, *) j, dx, dy, z
-         rv(dx, dy) = z
-         rv(dy, dx) = z
-      end do
-   else
-      do i = 1, 64
-         read (f, *) dx, z
-         rv(dx, 0) = z
-      end do
-   end if
-   close (f)
-   j = 0
-   k = 0
-   do i = 0, n*legs - 1
-      it = i/legs
-      if (mod(it/nx + mod(it, nx), 2) == 0) then
-         j = j + 1
-         a(j) = i
-         ia(i) = j
-      else
-         k = k + 1
-         b(k) = i
-         ib(i) = k
-      end if
-   end do
-   nb = 0
-   do i = 1, m
-      ax = mod(a(i)/legs, nx)
-      ay = a(i)/legs/nx
-      do j = 1, m
-         bx = mod(b(j)/legs, nx)
-         by = b(j)/legs/nx
-         dx = abs(ax - bx)
-         dy = abs(ay - by)
-         dx = min(nx - dx, dx)
-         dy = min(ny - dy, dy)
-         h(i, j) = rv(dx, dy)
-         if (dx + dy == 1) then
-            nb = nb + 1
-            ja(nb) = i
-            jb(nb) = j
-         end if
-      end do
-      p(i) = ib(shift(a(i)))
-      ip(p(i)) = i
-   end do
-   if (minval(h) <= 0) error stop 'frozen AB amplitude'
-   q = p
-   iq = ip
-   call colors()
-   do it = 1, warm
-      call sweep()
-   end do
-   call output(g, trim(name)//'_blocks_mc', &
-               'One block: block, samples, sum(E-offset)/J, sum[(H-offset)^2]/J^2; offset per site in usage guide')
-   ee = 0
-   hh = 0
-   do it = 1, nblock
-      se = 0
-      s2 = 0
-      do j = 1, bs
-         call sweep()
-         if (model == 1) then
-            call double_insert(en, second)
-         else
-            u = incoming(p) - offset
-            v = incoming(q) - offset
-            en = .5_dp*(u + v)
-            second = u*v
-         end if
-         se = se + en
-         s2 = s2 + second
-      end do
-      ee = ee + se
-      hh = hh + s2
-      write (g, '(2i10,2es26.16)') it, bs, se, s2
-   end do
-   close (g)
-   ee = ee/bs/nblock
-   hh = hh/bs/nblock
-   print '(a,2es21.11)', 'frozen parent: E/(NJ), raw variance/(NJ^2) ', (ee + offset)/n, (hh - ee*ee)/n
 contains
+   subroutine setup_parent(model, seed, initial_radii)
+      real(dp), intent(in), optional::initial_radii(64)
+      integer, intent(in)::model, seed
+      integer i, j, k, it, ax, ay, bx, by, dx, dy, f
+      real(dp) rv(0:128, 0:128), z
+      real(dp), parameter :: ref(5) = [-.44_dp, -1.4_dp, -2.83_dp, -4.76_dp, -.67_dp]
+      if (model < 1 .or. model > 5) error stop 'unknown parent model'
+      if (model == 5) then
+         nx = 24
+         ny = 24
+         legs = 1
+         name = 'square'
+      else
+         nx = 256
+         ny = 1
+         legs = model
+         name = tag(model)
+      end if
+      call rng_seed(rng, int(seed, int64), 0)
+      n = nx*ny
+      m = n*legs/2
+      offset = ref(model)*n
+      allocate (a(m), b(m), ib(0:n*legs - 1), ia(0:n*legs - 1), p(m), q(m), ip(m), iq(m), sa(m), sb(m), lab(m), lb(m), pos(m), pb(m))
+      allocate (h(m, m), cdf(0:m, -1:1, m), ja(4*legs*m), jb(4*legs*m))
+      allocate (shell(m, m))
+      if (present(initial_radii)) then
+         if (ny /= 1) error stop 'radial initial state needs a chain'
+         rv = 0
+         rv(1:127:2, 0) = initial_radii
+      else
+         call open_data(f, 'inputs/'//trim(name)//'_h')
+         rv = 0
+         if (model == 5) then
+            do i = 1, 42
+               read (f, *) j, dx, dy, z
+               if (dx < 1 .or. dx > 12 .or. dy < 0 .or. dy > dx .or. j /= i) error stop 'bad square class'
+               if (.not. ieee_is_finite(z) .or. z <= 0) error stop 'invalid amplitude'
+               rv(dx, dy) = z
+               rv(dy, dx) = z
+            end do
+         else
+            do i = 1, 64
+               read (f, *) dx, z
+               if (dx /= 2*i - 1 .or. .not. ieee_is_finite(z) .or. z <= 0) error stop 'invalid radial input'
+               rv(dx, 0) = z
+            end do
+         end if
+         close (f)
+      end if
+      if (rv(1, 0) /= 1) error stop 'nearest-neighbor amplitude must equal one'
+
+      j = 0
+      k = 0
+      do i = 0, n*legs - 1
+         it = i/legs
+         if (mod(it/nx + mod(it, nx), 2) == 0) then
+            j = j + 1
+            a(j) = i
+            ia(i) = j
+         else
+            k = k + 1
+            b(k) = i
+            ib(i) = k
+         end if
+      end do
+      nb = 0
+      do i = 1, m
+         ax = mod(a(i)/legs, nx)
+         ay = a(i)/legs/nx
+         do j = 1, m
+            bx = mod(b(j)/legs, nx)
+            by = b(j)/legs/nx
+            dx = abs(ax - bx)
+            dy = abs(ay - by)
+            dx = min(nx - dx, dx)
+            dy = min(ny - dy, dy)
+            shell(i, j) = (dx + 1)/2
+            h(i, j) = rv(dx, dy)
+            if (dx + dy == 1) then
+               nb = nb + 1
+               ja(nb) = i
+               jb(nb) = j
+            end if
+         end do
+         p(i) = ib(shift(a(i)))
+         ip(p(i)) = i
+      end do
+      if (minval(h) <= 0) error stop 'frozen AB amplitude'
+      q = p
+      iq = ip
+      call colors()
+   end subroutine
+   subroutine reset_chain(amplitudes, seed)
+      real(dp), intent(in)::amplitudes(64)
+      integer(int64), intent(in)::seed
+      integer i, j
+      if (ny /= 1 .or. any(amplitudes <= 0) .or. .not. all(ieee_is_finite(amplitudes))) error stop 'invalid radial state'
+      call rng_seed(rng, seed, 0)
+      do i = 1, m
+         do j = 1, m
+            h(i, j) = amplitudes(shell(i, j))
+         end do
+         p(i) = ib(shift(a(i)))
+         ip(p(i)) = i
+      end do
+      q = p
+      iq = ip
+      call colors()
+   end subroutine
    integer function shift(i)
       integer i, loc
       loc = i/legs
@@ -260,4 +260,4 @@ contains
       de = -.75_dp*same - offset
       h2 = de**2 + 3._dp*merges/16 - .75_dp*splits
    end subroutine
-end program
+end module

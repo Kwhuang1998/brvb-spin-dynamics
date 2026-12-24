@@ -64,7 +64,16 @@ program l30
       energy = energy + weights(i)*psi(i)*scalar
    end do
    energy = energy/norm
-   call check('L30 energy', abs(energy + 13.319331958260456_dp), 2.e-9_dp)
+   if (.not. ieee_is_finite(energy)) error stop 'nonfinite L30 energy'
+   block
+      integer :: nchars
+      call get_environment_variable('BRVB_AMPLITUDES', length=nchars)
+      if (nchars == 0) then
+         call check('L30 energy', abs(energy + 13.319331958260456_dp), 2.e-9_dp)
+      else
+         print *, 'L30 energy for supplied amplitudes [J]', energy
+      end if
+   end block
    allocate (state(dim, 2, nrep), v(dim, 2, chunk))
    call output(u, 'L30_exact_sum', 'One mode: n, R, mode, omega/J, Wzz, fraction of Szz. Complete summation in variational basis.')
    do n = nlo, nhi, 2

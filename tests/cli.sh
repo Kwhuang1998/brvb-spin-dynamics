@@ -17,12 +17,12 @@ reject ./bin/broaden F09 BRVB zz 0.05 3 0.01 2
 reject ./bin/broaden F08 BRVB zz 0.05 3 0.01 8
 reject ./bin/broaden F04 BRVB zz NaN 6 0.002
 reject ./bin/broaden F08 BRVB mp 0.08 6 0.000001
-reject ./bin/parent 9
-reject ./bin/chain_mc 1 32 31
-reject ./bin/chain_mc 5
-reject ./bin/square_mc 12 0 32 1
-reject ./bin/ufs 16 0
-reject ./bin/l30 2
+reject ./bin/measure-ground 9
+reject ./bin/1dchain-grpa 1 32 31
+reject ./bin/1dchain-grpa 5
+reject ./bin/2dsquare-grpa 12 0 32 1
+reject ./bin/1dchain-fgrpa 16 0
+reject ./bin/1dchain-l30-grpa 2
 for chan in mp zz dot; do
     ./bin/broaden F04 BRVB "$chan" 0.08 6 0.02
 done
@@ -40,4 +40,9 @@ awk '!/^#/ {
 ./bin/broaden F09 BRVB zz 0.05 3.141 0.001 8
 awk '!/^#/ {if(NF!=38)exit 1; n++} END {if(n!=601)exit 1}' "$d/F13_BRVB_zz_custom.dat"
 awk '!/^#/ {if(NF!=8)exit 1; n++} END {if(n!=3142)exit 1}' "$d/F09_BRVB_zz_R8_custom.dat"
+reject ./bin/1dchain-opt 0
+reject ./bin/1dchain-opt 1 1 12
+reject ./bin/1dchain-opt 2 1 64 10 5 wrong
+reject ./bin/2dsquare-opt 1 64 50 55 0
+reject ./bin/1dchain-l30-opt 1 4
 echo 'CLI checks passed.'

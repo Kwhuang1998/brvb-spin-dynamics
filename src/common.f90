@@ -13,6 +13,16 @@ contains
       character(:), allocatable :: path, env
       character(4096) :: folder
       integer :: rc
+      ! Use a new set of amplitudes only for a fresh parent or spectrum.
+      ! Archived matrix reconstruction reads the original tables as usual.
+      if (.not. writing .and. index(name, 'inputs/') == 1) then
+         call get_environment_variable('BRVB_AMPLITUDES', folder, status=rc)
+         if (rc == -1) error stop 'amplitude filename too long'
+         if (rc == 0 .and. len_trim(folder) > 0) then
+            path = trim(folder)
+            return
+         end if
+      end if
       if (writing) then
          env = 'BRVB_RESULTS_DIR'
       else

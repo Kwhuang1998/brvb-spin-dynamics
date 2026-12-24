@@ -28,7 +28,7 @@ program chain_mc
    seed = opt(6, 25619)
    thin = opt(7, 4)
    if (twos < 1 .or. twos > 4 .or. j0 < 0 .or. j1 > 128 .or. j1 < j0 .or. ns < 1 .or. thin < 1 .or. warm < 0) &
-      error stop 'chain_mc 2S jmin jmax samples warmup seed thin'
+      error stop '1dchain-grpa 2S jmin jmax samples warmup seed thin'
    n = nphys*twos
    m = n/2
    nq = j1 - j0 + 1

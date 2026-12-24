@@ -5,10 +5,11 @@ Choose a starting point according to the numerical question. The [figure guide](
 | Goal | Command from the repository root | Starting point |
 | --- | --- | --- |
 | Verify the downloaded numbers | `make verify-data` | SHA-256 manifest, no compilation |
-| Check all 106 table dimensions and source IDs | `make validate` | Python standard library and checksum utility |
+| Check all 107 table dimensions and source IDs | `make validate` | Python standard library and checksum utility |
 | Build and repeat the reference calculations | `make -j 3 test` | Frozen inputs, matrices, blocks and poles |
 | Draw selected results | `python3 tools/plot.py 4 6 8 11` | Archived grids and curves |
 | Recompute the square-lattice mean-field continuum | `make full-mf` | Thermodynamic momentum integration |
+| Check optimization and transfer amplitudes to GRPA | `make gs-smoke` | Local training and holdout samples |
 | Exercise the samplers with tiny runs | `make smoke` | Fixed bond amplitudes and seeds |
 | Verify 30-site symmetry reduction | `make orbits` | Spin configurations |
 | Recompute the 30-site ED comparison | `make ED_THREADS=3 ed-check` | Spin Hamiltonian, C++20 and NumPy |
@@ -24,19 +25,19 @@ Use `make` to build the Fortran programs under `bin/`. The default table root is
 
 ```sh
 make -j 3
-./bin/reconstruct
-./bin/reconstruct30
-./bin/check30 F09_matrix_poles
+./bin/1dchain-reconstruct
+./bin/1dchain-l30-reconstruct
+./bin/1dchain-l30-check F09_matrix_poles
 ./bin/replay
-./bin/branches
+./bin/1dchain-branches
 ./bin/statistics
 ```
 
 For each of the four 256-site spin values, `BRVB_matrices.dat` has 129 rows with 4,226 entries each. A row is $j$, the archived absolute cutoff $\tau$, a 64-component physical source $s$, and two packed real symmetric matrices of 2,080 entries each. Unpack each upper triangle in column order $(1,1),(1,2),(2,2),(1,3),\ldots$. The basis distances are $1,3,\ldots,127$. The matrices are $O$ and $K=(H-E_0 O)/J$. **The energy shift has already been applied.**
 
-The real solver [solve.f90](../src/solve.f90) protects a nonzero physical source in the overlap metric before truncating its orthogonal complement. The stored cutoff includes the overlap error estimate. The residual numerical floor removes roundoff copies of the source. When there is no protected source and no admissible mode, the solver can return zero modes. Reconstructed weight is checked against $s^T O s$. For an independently sampled static result, finite-sampling differences can remain.
+The real solver [1dchain-solver.f90](../src/kernels/1dchain-solver.f90) protects a nonzero physical source in the overlap metric before truncating its orthogonal complement. The stored cutoff includes the overlap error estimate. The residual numerical floor removes roundoff copies of the source. When there is no protected source and no admissible mode, the solver can return zero modes. Reconstructed weight is checked against $s^T O s$. For an independently sampled static result, finite-sampling differences can remain.
 
-The [reconstruction](../src/reconstruct.f90) checks the sequence of retained modes, energies and transverse weights against the archived pole list, with an absolute tolerance of $10^{-7}$ for energy in units of $J$ and for weight. The source sum tolerance is $10^{-8}$. The 516 sectors contain 9,374 retained modes. A small reconstruction residual measures consistency of the numerical pipeline. It cannot be used as a Monte Carlo uncertainty.
+The [reconstruction](../src/analysis/1dchain-reconstruct.f90) checks the sequence of retained modes, energies and transverse weights against the archived pole list, with an absolute tolerance of $10^{-7}$ for energy in units of $J$ and for weight. The source sum tolerance is $10^{-8}$. The 516 sectors contain 9,374 retained modes. A small reconstruction residual measures consistency of the numerical pipeline. It cannot be used as a Monte Carlo uncertainty.
 
 For the 30-site ring, each `matrix_n.dat` has 184 rows. Each row contains an entire overlap row and then a centered Hamiltonian row. Index one represents the source and 183 indices span the largest variational basis. Solve the nested bases $R=0,3,\ldots,8$ for $n=3,5,\ldots,15$ and $q=2\pi n/30$. The reconstruction checks all 3,381 modes. The plotted two-spinon and enlarged spectra use $R=0$ and $8$.
 
@@ -59,23 +60,23 @@ The following runs are small examples. Inspect the sources for the exact estimat
 
 ```sh
 # 2S, first j, last j, samples, warmup, seed, thinning
-./bin/chain_mc 2 127 128 256 512 25619 4
+./bin/1dchain-grpa 2 127 128 256 512 25619 4
 # nx, ny, samples per chain, chains, warmup, seed
-./bin/square_mc 12 0 128 8 256 100022
+./bin/2dsquare-grpa 12 0 128 8 256 100022
 # model, blocks, samples per block, warmup, seed
-./bin/parent 2 8 512 128 5231
+./bin/measure-ground 2 8 512 128 5231
 # uniform Fermi sea, samples, first j, last j, seed, warmup
-./bin/ufs 512 1 4 9757418 2176
+./bin/1dchain-fgrpa 512 1 4 9757418 2176
 ```
 
 The single-process chain sampler reuses the archived overlap error floor for each momentum, falling back to the stored cutoff when the error component is unavailable. It also checks the current overlap spectrum. A new production calculation should estimate errors from independent chains again. Use distinct seeds and output paths, examine autocorrelation and block stability, and quantify sensitivity to the overlap cutoff. The square-lattice sampler estimates directional uncertainty across chains.
 
-The original bond optimization and production scheduler are outside this release. The fixed-state runs in `data/table/` store block statistics. In `ground.dat`, the standard error of the energy estimate, its offset from a reference energy and the physical energy variance per site are distinct columns. The error bars in this archive describe the indicated measurements and do not bound variational bias.
+For a new parent, follow the [optimization guide](OPTIMIZATION.md). The fixed-state runs in `data/table/` store block statistics. In `ground.dat`, the standard error of the energy estimate, its offset from a reference energy and the physical energy variance per site are distinct columns. The error bars in this archive describe the indicated measurements and do not bound variational bias.
 
 ## Independent benchmarks
 
 * **30-site ED**. The C++20 graph generator writes the symmetry representatives and neighbor multiplicities. Lanczos uses 288 steps at each of seven momenta. `make ed-check` recomputes the benchmark and compares the ground energy, static norm and longitudinal spectra at $\sigma=0.05J$. The corresponding density tolerance is $10^{-7}$ in $J S^{zz}$. Run `make ed ED_Q="3 5"` for a subset.
-* **30-site variational summation**. Running `./bin/l30` without arguments checks basis symmetries. `./bin/l30 -2` validates the 1,297,879 symmetry classes of the 155,117,520 configurations at zero magnetization. The much larger `./bin/l30 3` performs a complete variational sum for one momentum. Use `./bin/l30 0` for all seven and then `./bin/check30`. Budget several GiB of RAM and tens of GB of scratch space for complete summation. The standard test uses the saved matrices.
+* **30-site variational summation**. Running `./bin/1dchain-l30-grpa` without arguments checks basis symmetries. `./bin/1dchain-l30-grpa -2` validates the 1,297,879 symmetry classes of the 155,117,520 configurations at zero magnetization. The much larger `./bin/1dchain-l30-grpa 3` performs a complete variational sum for one momentum. Use `./bin/1dchain-l30-grpa 0` for all seven and then `./bin/1dchain-l30-check`. Budget several GiB of RAM and tens of GB of scratch space for complete summation. The standard test uses the saved matrices.
 * **DMRG**. In the optional Python environment, use `python3 -m pip install -r benchmarks/dmrg/requirements.txt`. A short test is `python3 benchmarks/dmrg/ring.py 12`. Use length 256 for the archived finite-chain setup. For an infinite chain, run `python3 benchmarks/dmrg/infinite.py 1 256` with arguments $S$ and bond dimension. The scripts use [TeNPy](https://tenpy.readthedocs.io/).
 * **Projector QMC**. The executable accepts projection power, chain count, warmup, blocks, block size, output prefix and seed. The archived 24 by 24 comparison pools eight chains per depth at powers 24 and 36, with 256 and 168 blocks respectively and 500 samples per block. Use a distinct prefix for each run. `benchmarks/qmc/reduce.py` takes one or more prefixes and checks block counts and spin normalization. Raw binary blocks are local products.
 

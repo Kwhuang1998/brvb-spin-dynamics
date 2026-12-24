@@ -1,4 +1,6 @@
 # inputs/S12_h
+# Reconstructed from Lin, Tang, Lou and Sandvik, Fig. 22, https://arxiv.org/abs/1206.6803
+# Published plot precision only. Excluded from the project data license. See docs/OPTIMIZATION.md.
 # 每行 周期链 S=1/2，L=256 的一个独立奇数键长
 # 来源 S001    能量单位 J，格距 1，ħ=1。NaN 表示该项未定义或未提供。
 # 只列正奇数距离。h(256−r)=h(r)，同子格为零，反向 BA 带相反的单态符号。

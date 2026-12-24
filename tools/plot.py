@@ -108,6 +108,28 @@ def static(num):
     return fig
 
 
+def spin_one_weight(ax):
+    """Fig. 4(d). The onset estimate is independent of the fit interval."""
+    raw = read(4, "bright_weights")
+    curve = read(4, "Z_curve")
+    line(ax, raw[:, 1], raw[:, 11], "Window fraction", "o", VIOLET)
+    line(ax, *curve.T, "Screened trend")
+    ax.set(xlabel=r"$q/\pi$", ylabel=r"$Z_{0.18}$", xlim=(0, 1))
+
+    # Estimate from the decrease in Z, distinct from the energy crossing.
+    qc_over_pi = 0.24
+    ax.axvline(qc_over_pi, color=ORANGE, lw=1.15, ls=(0, (4, 3)), zorder=1.5)
+    ax.annotate(
+        rf"$q_c \simeq {qc_over_pi:.2f}\pi$",
+        xy=(qc_over_pi, 0.775),
+        xytext=(6, 0),
+        textcoords="offset points",
+        va="center",
+        color=ORANGE,
+        fontsize=10,
+    )
+
+
 def maps(num):
     sq = num == 13
     methods = ["BRVB", "SBMFT"] + (["FGRPA"] if num == 8 else [])
@@ -158,11 +180,7 @@ def maps(num):
         dis = read(4, "dispersion")
         line(a, dis[:, 1], dis[:, 2], "Brightest positive pole")
         a.set(xlabel=r"$q/\pi$", ylabel=r"$\omega/J$", xlim=(0, 1))
-        raw = read(4, "bright_weights")
-        curve = read(4, "Z_curve")
-        line(b, raw[:, 1], raw[:, 11], "Window fraction", "o", VIOLET)
-        line(b, *curve.T, "Screened trend")
-        b.set(xlabel=r"$q/\pi$", ylabel=r"$Z_{0.18}$", xlim=(0, 1))
+        spin_one_weight(b)
     return fig
 
 

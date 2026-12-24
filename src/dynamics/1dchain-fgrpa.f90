@@ -22,7 +22,7 @@ program fermi_grpa
    j1 = opt(3, j0)
    seed = opt(4, 9757418)
    warm = opt(5, 2176)
-   if (ns < 1 .or. j0 < 1 .or. j0 > j1 .or. j1 > 128 .or. warm < 0) error stop 'ufs samples jmin jmax seed warmup'
+   if (ns < 1 .or. j0 < 1 .or. j0 > j1 .or. j1 > 128 .or. warm < 0) error stop '1dchain-fgrpa samples jmin jmax seed warmup'
    call rng_seed(rng, int(seed, int64), 0)
    allocate (overlap(nd, nd, j0:j1), hs(nd, nd, j0:j1))
    overlap = 0
